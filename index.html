@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blue Wave Swimming - Learn, Train, Shine</title>
+    <meta
+      name="description"
+      content="Premium swimming programs for all ages and levels. Learn to swim, improve technique, and train for competition with expert coaches."
+    />
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-600: #0b5bd3;
+        --blue-500: #1a73e8;
+        --aqua: #00c2d8;
+        --bg: #0b1020;
+        --card: #11152a;
+        --text: #e7eaf6;
+        --muted: #a5b4d1;
+        --accent: #8bd7ff;
+        --radius: 14px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto,
+          sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+            circle at 20% -10%,
+            rgba(0, 180, 255, 0.15),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 100% 0%,
+            rgba(0, 180, 255, 0.12),
+            transparent 40%
+          ),
+          linear-gradient(#0a0f20 0%, #0b1020 60%, #0b1020 100%);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(8, 12, 28, 0.92);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .nav {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .logo-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #1ae4ff 0%, #0b5bd3 100%);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        color: #eaf2ff;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+      nav a:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .cta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: linear-gradient(
+          135deg,
+          rgba(26, 115, 232, 0.9),
+          rgba(0, 193, 216, 0.9)
+        );
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: #eaf2ff;
+      }
+
+      /* Hero / Landing Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 72px 0 60px;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        align-items: center;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 56px;
+        line-height: 1.04;
+        margin: 0 0 14px;
+        letter-spacing: 0.2px;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 52ch;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(0, 193, 216, 0.15);
+        color: #c9f6ff;
+        font-weight: 600;
+        border: 1px solid rgba(0, 193, 216, 0.4);
+        margin-bottom: 14px;
+      }
+      .stat-grid {
+        display: flex;
+        gap: 14px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        min-width: 120px;
+      }
+      .stat .val {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .stat .lbl {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .hero-visual {
+        position: relative;
+        height: 420px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0b1a2b, #0b1020);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .lake {
+        position: absolute;
+        bottom: -20px;
+        left: -20px;
+        right: -20px;
+        height: 240px;
+        background: radial-gradient(
+            circle at 20% 70%,
+            rgba(0, 180, 255, 0.9),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 60% 60%,
+            rgba(0, 150, 255, 0.7),
+            transparent 40%
+          ),
+          linear-gradient(#0a1a2a, #0a1a2a);
+        filter: blur(1px);
+        border-radius: 0 0 20px 20px;
+        opacity: 0.95;
+      }
+      .waves {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 140px;
+        background: repeating-linear-gradient(
+          -20deg,
+          rgba(255, 255, 255, 0.08) 0 2px,
+          rgba(255, 255, 255, 0) 2px 6px
+        );
+        animation: moveWaves 6s linear infinite;
+        opacity: 0.6;
+      }
+      @keyframes moveWaves {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-60px);
+        }
+      }
+
+      /* Sections */
+      section {
+        padding: 72px 0;
+      }
+      .section-title {
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 32px;
+        margin: 0 0 8px;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .programs {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .program {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .program-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 180, 255, 0.9),
+          rgba(26, 115, 232, 0.9)
+        );
+        color: white;
+        font-weight: 700;
+      }
+      .program-content {
+        flex: 1;
+      }
+      .program-title {
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .program-desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .price {
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(26, 115, 232, 0.25),
+          rgba(0, 180, 255, 0.25)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .price .amount {
+        font-size: 28px;
+        font-weight: 800;
+        margin: 6px 0;
+      }
+      .price .per {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .faq-item {
+        margin-bottom: 14px;
+      }
+      .faq-question {
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .faq-answer {
+        padding: 12px;
+        color: var(--muted);
+        display: none;
+      }
+
+      form .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      input,
+      textarea {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(0, 0, 0, 0.25);
+        color: #fff;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #cbd5e1;
+      }
+
+      footer {
+        background: #0b1020;
+        color: #a7b6d9;
+        padding: 40px 20px;
+      }
+      .footer-content {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .socials a {
+        margin-right: 10px;
+        color: #a7b6d9;
+        text-decoration: none;
+      }
+
+      @media (max-width: 1024px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .hero {
+          padding: 40px 0;
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .pricing {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 720px) {
+        nav ul {
+          display: none;
+        }
+        .cta {
+          display: none;
+        }
+        .hero h1 {
+          font-size: 38px;
+        }
+        .hero-visual {
+          height: 320px;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+          height: auto;
+        }
+        .pricing {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav" aria-label="Main Navigation">
+        <a class="logo" href="#">
+          <span class="logo-icon" aria-label="logo">BW</span>
+          <span style="font-weight: 800; letter-spacing: 0.5px"
+            >Blue Wave Swimming</span
+          >
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li>
+              <a
+                href="#contact"
+                class="btn"
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #1e90ff;
+                "
+                >Join</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="cta">
+          <a href="#contact" class="btn">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home" aria-label="Hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="badge" aria-label="Swim Better now"
+              >Trusted by 5,000+ swimmers</span
+            >
+            <h1>Master the Art of Swimming with Expert Coaching</h1>
+            <p>
+              From first-time splash to competitive laps, Blue Wave Swimming
+              offers structured programs, modern lanes, and world-class coaches
+              to help you reach your goals faster.
+            </p>
+            <div class="stat-grid" aria-label="Key stats">
+              <div class="stat">
+                <div class="val">8</div>
+                <div class="lbl">Locations</div>
+              </div>
+              <div class="stat">
+                <div class="val">40%</div>
+                <div class="lbl">Faster Technique</div>
+              </div>
+              <div class="stat">
+                <div class="val">12wk</div>
+                <div class="lbl">Program Length</div>
+              </div>
+            </div>
+            <div style="margin-top: 14px">
+              <a href="#programs" class="btn" style="margin-right: 8px"
+                >View Programs</a
+              >
+              <a href="#schedule" class="btn secondary">View Schedule</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Swimming visuals">
+            <div class="lake"></div>
+            <div class="waves" aria-hidden="true"></div>
+
+            <!-- Simple decorative swimmer icon -->
+            <svg width="0" height="0" style="position: absolute">
+              <defs>
+                <linearGradient id="grad" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#1ae0ff" />
+                  <stop offset="100%" stop_color="#0b5bd3" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg
+              viewBox="0 0 600 420"
+              width="100%"
+              height="100%"
+              preserveAspectRatio="xMidYMid slice"
+              aria-label="Decorative swimmer"
+            >
+              <defs>
+                <linearGradient id="swimGrad" x1="0" x2="1" y1="0" y2="0">
+                  <stop stop-color="#fff" stop-opacity="0.9" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+              <g
+                fill="none"
+                stroke="url(#swimGrad)"
+                stroke-width="2"
+                opacity="0.6"
+              >
+                <path d="M60,320 C130,220 200,210 270,260" />
+                <circle cx="120" cy="320" r="6" fill="#fff" />
+                <path d="M300,300 C360,260 420,240 480,260" />
+                <circle cx="420" cy="290" r="5" fill="#fff" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Why choose us -->
+      <section id="about" aria-label="About Blue Wave" class="container">
+        <h2 class="section-title">Why Swim with Blue Wave</h2>
+        <p class="section-sub">
+          Our approach blends technique, endurance, and fun. Train with coaches
+          who care about your progress.
+        </p>
+        <div class="grid grid-3" style="max-width: 1100px; margin: 0 auto">
+          <div class="card">
+            <h3>Structured Programs</h3>
+            <p>
+              Progressive curricula for all levels, from Learn-to-Swim to
+              Competitive Sprint training.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Certified Coaches</h3>
+            <p>
+              Industry-certified coaches provide technique analysis, feedback,
+              and individualized goal plans.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Fun & Safe Environment</h3>
+            <p>
+              Small groups, modern lanes, and safety-first practices to boost
+              confidence in the water.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Programs -->
+      <section id="programs" aria-label="Programs" class="container">
+        <h2 class="section-title">Programs & Classes</h2>
+        <p class="section-sub">
+          Choose a program that fits your goals and schedule.
+        </p>
+
+        <div class="programs" aria-label="Programs list">
+          <div class="program">
+            <div class="program-icon">L1</div>
+            <div class="program-content">
+              <div class="program-title">Learn to Swim (L1)</div>
+              <p class="program-desc">
+                Water safety, buoyancy, basic strokes, and comfort in the water
+                for ages 4+.
+              </p>
+            </div>
+          </div>
+
+          <div class="program">
+            <div
+              class="program-icon"
+              style="background: linear-gradient(135deg, #4ade80, #10b981)"
+            >
+              L2
+            </div>
+            <div class="program-content">
+              <div class="program-title">Stroke Development (L2-L3)</div>
+              <p class="program-desc">
+                Freestyle, backstroke, and efficient breathing with drill-based
+                sessions.
+              </p>
+            </div>
+          </div>
+
+          <div class="program">
+            <div
+              class="program-icon"
+              style="background: linear-gradient(135deg, #f59e0b, #ef4444)"
+            >
+              SP
+            </div>
+            <div class="program-content">
+              <div class="program-title">Sprint & Conditioning</div>
+              <p class="program-desc">
+                Short-distance training to build speed, power, and pace
+                awareness.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule / Availability -->
+      <section id="schedule" aria-label="Schedule" class="container">
+        <h2 class="section-title">Weekly Schedule</h2>
+        <p class="section-sub">
+          Morning and evening lanes available. Reserve your spot online.
+        </p>
+
+        <div
+          class="grid"
+          style="
+            grid-template-columns: 1fr 1fr 1fr;
+            max-width: 1100px;
+            margin: 0 auto;
+          "
+        >
+          <div class="card" role="region" aria-label="Morning sessions">
+            <h3>Morning Swim</h3>
+            <p>Mon, Wed, Fri • 6:30 AM - 7:30 AM</p>
+            <p>Adult and youth lanes, lanes reserved for technique drills.</p>
+          </div>
+          <div class="card" role="region" aria-label="Afternoon sessions">
+            <h3>Afternoon Swim</h3>
+            <p>Tues, Thu • 12:30 PM - 1:30 PM</p>
+            <p>Open swim and guided practice sessions.</p>
+          </div>
+          <div class="card" role="region" aria-label="Evening sessions">
+            <h3>Evening Swim</h3>
+            <p>Mon–Thu • 6:00 PM - 7:15 PM</p>
+            <p>Structured drills for all levels with coach feedback.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery" aria-label="Gallery" class="container">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-sub">
+          Moments from the pool. Join us and make your own splash.
+        </p>
+        <div class="gallery" aria-label="Gallery images">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
+            alt="Swimmers in lane"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=1200&auto=format&fit=crop"
+            alt="Swimmer practicing stroke"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1493226632699-0e7b9a9f3b44?q=80&w=1200&auto=format&fit=crop"
+            alt="Kids learning to swim"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop"
+            alt="Coach guiding swimmer"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1520975693415-6a8b24c8b4e0?q=80&w=1200&auto=format&fit=crop"
+            alt="Diving practice"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1528441894425-9b0f9c0a0ff5?q=80&w=1200&auto=format&fit=crop"
+            alt="Relay team"
+          />
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" aria-label="Pricing" class="container">
+        <h2 class="section-title">Pricing</h2>
+        <p class="section-sub">
+          Flexible plans for individuals and families. No long-term contracts.
+        </p>
+
+        <div
+          class="pricing"
+          aria-label="Pricing options"
+          style="max-width: 1100px; margin: 0 auto"
+        >
+          <div class="price" role="group" aria-label="Basic Plan">
+            <div class="title" style="font-weight: 700; margin-bottom: 6px">
+              Basic
+            </div>
+            <div class="amount" aria-label="Price per month">
+              $49<span style="font-size: 12px; font-weight: 400">/mo</span>
+            </div>
+            <div class="per">2 group sessions / week</div>
+            <button class="btn" style="margin-top: 10px">Choose Plan</button>
+          </div>
+          <div
+            class="price"
+            role="group"
+            aria-label="Standard Plan"
+            style="
+              background: linear-gradient(
+                135deg,
+                rgba(26, 115, 232, 0.45),
+                rgba(0, 180, 255, 0.45)
+              );
+            "
+          >
+            <div class="title" style="font-weight: 700; margin-bottom: 6px">
+              Standard
+            </div>
+            <div class="amount" aria-label="Price per month">
+              $89<span style="font-size: 12px; font-weight: 400">/mo</span>
+            </div>
+            <div class="per">3 sessions / week + technique drills</div>
+            <button class="btn" style="margin-top: 10px">Choose Plan</button>
+          </div>
+          <div class="price" role="group" aria-label="Pro Plan">
+            <div class="title" style="font-weight: 700; margin-bottom: 6px">
+              Pro
+            </div>
+            <div class="amount" aria-label="Price per month">
+              $149<span style="font-size: 12px; font-weight: 400">/mo</span>
+            </div>
+            <div class="per">Unlimited access + personalized coaching</div>
+            <button class="btn" style="margin-top: 10px">Choose Plan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-label="FAQ" class="container" id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Have a question? We’ve got you covered.</p>
+
+        <div class="faq-item">
+          <button
+            class="faq-question"
+            type="button"
+            onclick="toggleFaq('faq1')"
+          >
+            What age do your programs start?
+          </button>
+          <div class="faq-answer" id="faq1">
+            We welcome swimmers as young as 4 for Learn-to-Swim. Private
+            age-appropriate sessions may vary by location.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button
+            class="faq-question"
+            type="button"
+            onclick="toggleFaq('faq2')"
+          >
+            Do you offer trial sessions?
+          </button>
+          <div class="faq-answer" id="faq2">
+            Yes! You can book a 1-2 trial sessions to experience coaching before
+            committing to a plan.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button
+            class="faq-question"
+            type="button"
+            onclick="toggleFaq('faq3')"
+          >
+            What equipment is needed?
+          </button>
+          <div class="faq-answer" id="faq3">
+            Swimsuit, goggles, and a towel. Some lanes may provide kickboards
+            and fins if needed.
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / CTA -->
+      <section id="contact" aria-label="Contact" class="container">
+        <h2 class="section-title">Get Started Today</h2>
+        <p class="section-sub">
+          Reserve a spot or ask us a question using the form below.
+        </p>
+
+        <form
+          action="#"
+          method="post"
+          style="max-width: 700px; margin: 0 auto"
+          autocomplete="on"
+          aria-label="Contact form"
+        >
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="(555) 555-5555"
+              />
+            </div>
+            <div class="field">
+              <label for="location">Preferred Location</label>
+              <select id="location" name="location" required>
+                <option value="" disabled selected>Select location</option>
+                <option>Downtown Pool</option>
+                <option>Riverside Center</option>
+                <option>Harbor Swim Complex</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Tell us about your goals, availability, and any questions."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: 180px">Submit</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content" aria-label="Site footer">
+        <div>
+          <strong>Blue Wave Swimming</strong><br />
+          123 Ocean Ave, Suite 200, City, State<br />
+          © 2025 Blue Wave Swimming. All rights reserved.
+        </div>
+        <div class="socials" aria-label="Social links">
+          <span>Follow us:</span>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Simple FAQ toggle
+      function toggleFaq(id) {
+        const el = document.getElementById(id);
+        const btn = el.previousElementSibling;
+        const isVisible = el.style.display === 'block';
+        el.style.display = isVisible ? 'none' : 'block';
+      }
+      // Initialize FAQ answers as hidden
+      document
+        .querySelectorAll('.faq-answer')
+        .forEach((a) => (a.style.display = 'none'));
+    </script>
+  </body>
+</html>
